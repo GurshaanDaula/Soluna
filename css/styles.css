@@ -1805,3 +1805,93 @@ a:hover {
   }
   .reveal { opacity: 1; translate: 0 0; }
 }
+
+/* ==========================================================================
+   Motion layer (js/motion.js) and 3D orb (js/orb3d.js)
+   ========================================================================== */
+
+/* Lenis smooth scrolling */
+html.lenis,
+html.lenis body { height: auto; }
+.lenis.lenis-smooth { scroll-behavior: auto !important; }
+.lenis.lenis-smooth [data-lenis-prevent] { overscroll-behavior: contain; }
+.lenis.lenis-stopped { overflow: hidden; }
+
+/* GSAP drives entrances instead of the CSS fallback */
+.has-motion .reveal { opacity: 1; translate: none; transition: none; }
+
+/* Split words: each word rises out of its own mask */
+.w {
+  display: inline-block;
+  overflow: hidden;
+  vertical-align: top;
+  padding-bottom: 0.12em;
+  margin-bottom: -0.12em;
+}
+
+.w__i { display: inline-block; will-change: transform; }
+
+/* GSAP pins the hero, so the CSS sticky fallback is switched off */
+.has-motion .hero { height: auto; }
+.has-motion .hero__pin { position: relative; min-height: 100vh; }
+
+@media (max-width: 959px) {
+  .has-motion .hero__pin { min-height: 0; }
+}
+
+/* Typing caret (replaces the fading rotator) */
+.rotator.is-typing {
+  display: inline-flex;
+  align-items: baseline;
+  min-height: 1em;
+}
+
+.type__caret {
+  display: inline-block;
+  width: 2px;
+  height: 0.85em;
+  margin-left: 0.08em;
+  background: currentColor;
+  transform: translateY(0.08em);
+  animation: caret 1s steps(1) infinite;
+}
+
+@keyframes caret {
+  50% { opacity: 0; }
+}
+
+/* Inner-page header sun: rises with scroll via --py */
+.page-hero::after { translate: 0 var(--py, 0%); }
+
+/* 3D orb */
+.orb-canvas {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 1;
+}
+
+.orb-3d .orb { display: none; }
+
+/* Soft floor shadow under the 3D object; a glow at night */
+.orb-wrap::after {
+  content: "";
+  position: absolute;
+  left: 22%;
+  right: 22%;
+  bottom: 3%;
+  height: 5%;
+  border-radius: 50%;
+  background: radial-gradient(closest-side, rgba(22, 22, 22, 0.16), transparent);
+  filter: blur(6px);
+  pointer-events: none;
+  transition: background var(--phase-dur) var(--ease);
+}
+
+.hero[data-phase="night"] .orb-wrap::after {
+  background: radial-gradient(closest-side, rgba(230, 232, 236, 0.12), transparent);
+}
+
+@media (min-width: 960px) {
+  .orb-3d .orb-wrap { width: min(720px, 50vw); transform-origin: 70% 50%; }
+}

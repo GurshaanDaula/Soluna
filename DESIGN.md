@@ -83,13 +83,29 @@ An 8px scale: `--space-1` 0.5rem, `--space-2` 1rem, `--space-3` 1.5rem, `--space
 - **Links** are ink with a 1px underline, which turns `--sun-deep` on hover.
 - **Eyebrow** is a small sans label with a 14px glyph in front of it: a gold sun on light sections and a pale crescent on dark ones. It says which side of the cycle a section belongs to.
 - **Navigation:** the Soluna wordmark on the left, plain sans links, and an outline pill CTA on the right. The header switches to its dark version over moon sections. On mobile, a "Menu" pill opens a full-screen night menu with large serif links.
-- **Hero orb:** the logo sun (rays, grey ring and gold inner crescent) turns into a crescent moon with stars. Scrolling past the hero, or pressing the "See the night side" button, triggers the change, and the hero background moves from white to night. With reduced motion turned on, the switch happens instantly.
-- **Rotating word:** the hero headline cycles one italic word every 2.6 seconds. It stays static when reduced motion is on.
+- **Hero orb (3D):** real-time three.js models in `js/orb3d.js`. The sun is the logo mark in polished gold (16 bevelled rays and the inner crescent) and satin graphite (the ring). The moon is a pearl-silver crescent with sparkling stars. The object turns slowly and leans toward the pointer. On desktop the hero is pinned and scrolling scrubs the change: the rays fold in, the sun spins away and the moon spins in. On phones the change plays over the first 260px of scrolling. The "See the night side" button smoothly scrolls to the end of that change. Without WebGL, the SVG version is shown instead.
+- **Typed word:** the hero headline types, holds and deletes one italic word at a time, with a thin blinking caret. It stays static when reduced motion is on.
 - **Sticky list:** a sticky serif heading on the left, with italic category titles, short text and tag chips scrolling past on the right.
 - **Chips** are small sans text with a 1px border in a pill shape. They fill `--day-alt` on light and stay transparent on dark.
 - **Cards** have a white surface, a 1px line border and a 20px radius. On hover the border turns ink. Moon cards use `--night-alt` with a `--night-line` border.
 - **Inputs** have a `--day-alt` fill, a 1px line border and a 10px radius. Focus adds an ink border and the sun ring. Errors use an `--error` border with a message underneath.
 - **Footer** is night, with a large serif tagline ("Lighting the path / *to possibility*"), link columns and a newsletter field with an underline only.
+
+## Motion
+
+The motion is set up in `js/motion.js`, which uses GSAP ScrollTrigger and Lenis. Interaction patterns are adapted from miligram.pt.
+
+| Effect | Where | Values |
+| --- | --- | --- |
+| Smooth scrolling | Whole site | Lenis, lerp 0.09; anchor links are offset by the header height |
+| Word reveal | h1, h2, `.lead`, `.script`, `.quote`, footer tagline | Each word rises from 110% to 0, fades in and un-blurs from 8px. Headings: 0.9s, stagger 0.055. Prose: 0.6s, stagger 0.012. `power3.out`, starts at 86% of the viewport |
+| Blur fade-up | Cards, list rows, chips, buttons, eyebrows, stats, forms | y 24px to 0, blur 6px to 0, 0.6s `power2.out`, batched with stagger 0.06, starts at 88% |
+| Clip reveal | `.duality`, `.stats`, `.cta-band`, `.donate-box`, name tiles | `inset(0 100% 0 0)` to `inset(0 0 0 0)` with a 20px radius, 1.1s `expo.inOut` |
+| Sticky list items | `.sticky-list__item` | Title yPercent 30 to 0 (0.9s), text y 24 to 0 (0.72s), chips y 14 to 0 with stagger 0.035 |
+| Parallax | Inner-page header sun (rises 38%), duality glyphs (rotate 180°), step icons, footer tagline | Scrubbed, 0.6 to 1.2 |
+| Hero pin | Home hero (desktop) | Pinned for 110% of the viewport height; progress drives the 3D morph and switches to night at 45% |
+
+Reduced motion: `motion.js` does not run, and `main.js` falls back to simple CSS fades and an instant day/night toggle. The same fallback runs if the libraries fail to load.
 
 ## Imagery and icons
 

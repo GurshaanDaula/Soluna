@@ -332,9 +332,12 @@
   document.addEventListener("DOMContentLoaded", () => {
     initNav();
     initHeader();
-    initPhase();
-    initRotator();
-    initReveal();
+    // motion.js (GSAP + Lenis) replaces these when it is active.
+    if (!window.SOLUNA_MOTION) {
+      initPhase();
+      initRotator();
+      initReveal();
+    }
     initYear();
     initProgramFilter();
     initDonate();

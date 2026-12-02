@@ -18,7 +18,9 @@ A static, multi-page website for the Soluna Foundation, written in plain HTML, C
 ```
 DESIGN.md               design system: colours, type, spacing, components (read first)
 css/styles.css          design tokens (match DESIGN.md) and all styles
-js/main.js              nav, scroll reveal, program filter, donation picker, form validation
+js/main.js              nav, header theme, program filter, donation picker, forms (+ no-motion fallbacks)
+js/motion.js            smooth scroll and scroll animations (GSAP ScrollTrigger + Lenis, from CDN)
+js/orb3d.js             3D sun/moon for the home hero (three.js, from CDN)
 assets/img/             original logo (PNG), the SVG sun mark (header, favicon) and moon mark
 ```
 
