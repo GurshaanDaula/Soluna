@@ -8,11 +8,11 @@
   <meta property="og:title" content="Soluna Foundation">
   <meta property="og:description" content="Lighting the path to possibility — support, community and opportunity for every stage of life.">
   <meta property="og:image" content="assets/img/soluna-logo.png">
-  <meta name="theme-color" content="#262521">
+  <meta name="theme-color" content="#FAF9F6">
   <link rel="icon" href="assets/img/soluna-mark.svg" type="image/svg+xml">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght,SOFT,WONK@9..144,600..900,0..100,0..1&family=IBM+Plex+Mono:wght@400;500;600&family=Yellowtail&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,300;0,6..72,400;1,6..72,300;1,6..72,400&family=Hanken+Grotesk:wght@400;500;600&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="css/styles.css">
   <script src="js/main.js" defer></script>
 </head>
@@ -22,8 +22,8 @@
   <header class="site-header">
     <nav class="nav container" aria-label="Primary">
       <a class="brand" href="index.html">
-        <img src="assets/img/soluna-mark.svg" alt="" width="46" height="46">
-        <span class="brand__name">SOLUNA<small>FOUNDATION</small></span>
+        <img src="assets/img/soluna-mark.svg" alt="" width="44" height="44">
+        <span class="brand__name">Soluna<small>FOUNDATION</small></span>
       </a>
       <button class="nav__toggle" type="button" aria-expanded="false" aria-controls="primary-menu">Menu</button>
       <ul class="nav__menu" id="primary-menu">
@@ -32,85 +32,152 @@
         <li><a class="nav__link" href="programs.html">Programs</a></li>
         <li><a class="nav__link" href="partners.html">Partners</a></li>
         <li><a class="nav__link" href="contact.html">Contact</a></li>
-        <li class="nav__cta"><a class="btn btn--gold" href="get-involved.html">Get Involved</a></li>
+        <li class="nav__cta"><a class="btn" href="get-involved.html">Get involved</a></li>
       </ul>
     </nav>
   </header>
 
   <main id="main">
-    <!-- Hero -->
-    <section class="hero" aria-labelledby="hero-title">
-      <div class="container hero__inner">
-        <div>
-          <p class="eyebrow">Soluna Foundation</p>
-          <h1 id="hero-title">Through every night, <em>a path to the light.</em></h1>
-          <p class="script">Day always follows night.</p>
-          <p class="lead">We support individuals, families and communities through every stage and circumstance of life — helping people grow, recover, connect and move forward.</p>
-          <div class="btn-row">
-            <a class="btn btn--primary btn--lg" href="programs.html">Find support</a>
-            <a class="btn btn--ghost btn--lg" href="get-involved.html">Get involved</a>
-          </div>
-        </div>
+    <!-- Hero: the sun from the logo turns into a moon on scroll or on the toggle -->
+    <section class="hero" data-phase="day" aria-labelledby="hero-title">
+      <div class="hero__pin">
+        <div class="container hero__inner">
+          <div>
+            <p class="eyebrow">Soluna Foundation</p>
+            <h1 id="hero-title">
+              <span class="hero__line">Light for every</span>
+              <span class="hero__line hero__line--indent"><span class="rotator" data-rotator>
+                  <span class="rotator__word is-active">family</span>
+                  <span class="rotator__word">neighbour</span>
+                  <span class="rotator__word">newcomer</span>
+                  <span class="rotator__word">season</span>
+                  <span class="rotator__word">child</span>
+                  <span class="rotator__word">senior</span>
+                </span>
+              </span>
+            </h1>
 
-        <div class="collage" aria-hidden="true">
-          <img class="sticker" src="assets/img/sticker.svg" alt="" width="130" height="130">
-          <div class="tile tile--sun">
-            <img src="assets/img/soluna-mark.svg" alt="" width="200" height="200">
+            <div class="phase-caption">
+              <p class="phase-caption__day"><em>Sol</em>, the sun: growth, opportunity and hope.</p>
+              <p class="phase-caption__night"><em>Luna</em>, the moon: support through every hard night.</p>
+            </div>
+
+            <p class="lead">We support individuals, families and communities through every stage and circumstance of life, helping people grow, recover, connect and move forward.</p>
+
+            <div class="btn-row">
+              <a class="btn btn--primary btn--lg" href="programs.html">Find support</a>
+              <button class="btn btn--lg phase-toggle" type="button" aria-pressed="false" data-phase-toggle>
+                <span class="phase-toggle__day">See the night side</span>
+                <span class="phase-toggle__night">Back to the light</span>
+              </button>
+            </div>
           </div>
-          <div class="tile tile--night">
-            <svg viewBox="0 0 200 220" preserveAspectRatio="xMidYMid slice">
-              <rect width="200" height="220" fill="#1D3732"/>
-              <g fill="#FFD35C">
-                <circle cx="30" cy="40" r="2"/><circle cx="160" cy="30" r="2.5"/><circle cx="60" cy="170" r="1.8"/>
-                <circle cx="175" cy="150" r="2"/><circle cx="40" cy="110" r="1.5"/><circle cx="140" cy="200" r="1.8"/>
-                <path d="M150 85 l3 8 8 3 -8 3 -3 8 -3 -8 -8 -3 8 -3z"/>
-                <path d="M45 190 l2 5 5 2 -5 2 -2 5 -2 -5 -5 -2 5 -2z"/>
+
+          <div class="orb-wrap" aria-hidden="true">
+            <svg class="orb" viewBox="0 0 600 600" width="600" height="600">
+              <defs>
+                <linearGradient id="ray-g" x1="0" y1="0" x2="0" y2="1">
+                  <stop offset="0" stop-color="#F8D27A"/>
+                  <stop offset="1" stop-color="#E2A23A"/>
+                </linearGradient>
+                <linearGradient id="ring-g" x1="0" y1="0" x2="1" y2="1">
+                  <stop offset="0" stop-color="#8D8A84"/>
+                  <stop offset="1" stop-color="#55524D"/>
+                </linearGradient>
+                <linearGradient id="core-g" x1="0" y1="0" x2="1" y2="1">
+                  <stop offset="0" stop-color="#F8D27A"/>
+                  <stop offset="1" stop-color="#E2A23A"/>
+                </linearGradient>
+                <radialGradient id="moon-g" cx="40%" cy="35%" r="70%">
+                  <stop offset="0" stop-color="#FFFFFF"/>
+                  <stop offset="0.6" stop-color="#E4E6EA"/>
+                  <stop offset="1" stop-color="#A9AEB7"/>
+                </radialGradient>
+                <mask id="moon-cut" maskUnits="userSpaceOnUse" x="0" y="0" width="600" height="600">
+                  <rect width="600" height="600" fill="#fff"/>
+                  <circle class="orb__cut" cx="300" cy="300" r="160" fill="#000"/>
+                </mask>
+                <path id="orb-ray" d="M300 14 L316 98 Q300 106 284 98 Z"/>
+              </defs>
+
+              <g class="orb__spin">
+                <g class="orb__rays" fill="url(#ray-g)">
+                  <use href="#orb-ray"/>
+                  <use href="#orb-ray" transform="rotate(22.5 300 300)"/>
+                  <use href="#orb-ray" transform="rotate(45 300 300)"/>
+                  <use href="#orb-ray" transform="rotate(67.5 300 300)"/>
+                  <use href="#orb-ray" transform="rotate(90 300 300)"/>
+                  <use href="#orb-ray" transform="rotate(112.5 300 300)"/>
+                  <use href="#orb-ray" transform="rotate(135 300 300)"/>
+                  <use href="#orb-ray" transform="rotate(157.5 300 300)"/>
+                  <use href="#orb-ray" transform="rotate(180 300 300)"/>
+                  <use href="#orb-ray" transform="rotate(202.5 300 300)"/>
+                  <use href="#orb-ray" transform="rotate(225 300 300)"/>
+                  <use href="#orb-ray" transform="rotate(247.5 300 300)"/>
+                  <use href="#orb-ray" transform="rotate(270 300 300)"/>
+                  <use href="#orb-ray" transform="rotate(292.5 300 300)"/>
+                  <use href="#orb-ray" transform="rotate(315 300 300)"/>
+                  <use href="#orb-ray" transform="rotate(337.5 300 300)"/>
+                </g>
               </g>
-              <path d="M118 70 A48 48 0 1 0 128 140 A38 38 0 1 1 118 70 Z" fill="#F3E7D3"/>
+
+              <!-- The logo's sun: grey ring open at the top, gold crescent open at the bottom -->
+              <g class="orb__sun" fill="none" stroke-linecap="round">
+                <path d="M282 131 A170 170 0 1 0 318 131" stroke="url(#ring-g)" stroke-width="30"/>
+                <path d="M286 396 A98 98 0 1 1 314 396" stroke="url(#core-g)" stroke-width="44"/>
+              </g>
+
+              <!-- The moon -->
+              <g class="orb__moon">
+                <circle cx="300" cy="300" r="170" fill="url(#moon-g)" mask="url(#moon-cut)"/>
+              </g>
+
+              <g class="orb__stars" fill="#E6E8EC">
+                <path class="orb__star" d="M470 150 l5 14 14 5 -14 5 -5 14 -5 -14 -14 -5 14 -5z"/>
+                <path class="orb__star" d="M500 380 l3 9 9 3 -9 3 -3 9 -3 -9 -9 -3 9 -3z"/>
+                <path class="orb__star" d="M110 120 l3 9 9 3 -9 3 -3 9 -3 -9 -9 -3 9 -3z"/>
+                <circle class="orb__star" cx="420" cy="70" r="3"/>
+                <circle class="orb__star" cx="90" cy="420" r="3.5"/>
+                <circle class="orb__star" cx="540" cy="250" r="2.5"/>
+                <circle class="orb__star" cx="200" cy="540" r="2.5"/>
+                <circle class="orb__star" cx="60" cy="260" r="2"/>
+              </g>
             </svg>
-          </div>
-          <div class="tile tile--sunrise">
-            <svg viewBox="0 0 320 120" preserveAspectRatio="xMidYMax slice">
-              <rect width="320" height="120" fill="#F4A259"/>
-              <g fill="#F0BB50" stroke="#2E2416" stroke-width="2">
-                <circle cx="160" cy="120" r="62"/>
-              </g>
-              <g fill="#2E2416">
-                <rect y="84" width="320" height="5"/>
-                <rect y="97" width="320" height="7"/>
-                <rect y="111" width="320" height="9"/>
-              </g>
-            </svg>
+            <p class="orb-label"><span class="orb-label__day">Sol: day</span><span class="orb-label__night">Luna: night</span></p>
           </div>
         </div>
       </div>
     </section>
 
-    <!-- Mission -->
-    <section class="section" aria-labelledby="mission-title">
-      <div class="container split split--wide-left">
-        <div class="reveal">
+    <!-- Both sides -->
+    <section class="section" aria-labelledby="sides-title">
+      <div class="container">
+        <div class="section-head reveal">
           <p class="eyebrow">Our purpose</p>
-          <h2 id="mission-title">Balance between hardship and hope</h2>
-          <p class="lead">Inspired by the sun and the moon, Soluna represents the balance between light and darkness, challenge and opportunity.</p>
-          <p>Just as day follows night, light can emerge from difficult times. We believe every person and community deserves the chance to grow, recover, connect and move forward — and that support, community and opportunity can help people move from one season of life into the next.</p>
-          <a class="card__link" href="about.html">Learn about our story</a>
+          <h2 id="sides-title">Two sides of <em>every</em> life</h2>
+          <p class="lead">Inspired by the sun and the moon, Soluna stands for the balance between light and darkness, hope and hardship. Just as day follows night, light can emerge from difficult times.</p>
         </div>
         <div class="duality reveal">
           <div class="duality__half duality__half--night">
-            <h3>When it's dark</h3>
+            <img class="duality__glyph" src="assets/img/moon-mark.svg" alt="" width="44" height="44">
+            <p class="eyebrow">Moon side</p>
+            <h3>Through the <em>night</em></h3>
+            <p>When times are hard, we're there with practical help for what you need right now.</p>
             <ul>
               <li>Emergency assistance</li>
-              <li>Food &amp; housing support</li>
+              <li>Food security &amp; housing support</li>
               <li>Family &amp; crisis support</li>
               <li>Health &amp; wellness</li>
             </ul>
           </div>
           <div class="duality__half duality__half--day">
-            <h3>Toward the light</h3>
+            <img class="duality__glyph" src="assets/img/soluna-mark.svg" alt="" width="44" height="44">
+            <p class="eyebrow">Sun side</p>
+            <h3>Toward the <em>light</em></h3>
+            <p>When you're ready to grow, we open doors to learning, work and community.</p>
             <ul>
-              <li>Education &amp; skills</li>
-              <li>Employment pathways</li>
+              <li>Education &amp; digital literacy</li>
+              <li>Employment &amp; skills</li>
               <li>Arts, culture &amp; recreation</li>
               <li>Community leadership</li>
             </ul>
@@ -119,74 +186,57 @@
       </div>
     </section>
 
-    <!-- What we do -->
+    <!-- What we do: sticky heading, scrolling list -->
     <section class="section section--cream" aria-labelledby="work-title">
-      <div class="container">
-        <div class="section-head section-head--center reveal">
+      <div class="container sticky-list">
+        <div class="sticky-list__head">
           <p class="eyebrow">What we do</p>
-          <h2 id="work-title">Support for every stage of life</h2>
+          <h2 id="work-title">Support for <em>every stage</em> of life</h2>
           <p class="lead">We're not limited to one cause or population. Our work evolves with the needs of the communities we serve.</p>
+          <a class="btn" href="programs.html">All programs</a>
         </div>
-        <div class="grid grid--3">
-          <article class="card reveal">
-            <div class="card__icon" aria-hidden="true">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 21h18M5 21V10l7-5 7 5v11"/><path d="M10 21v-6h4v6"/></svg>
-            </div>
-            <h3>Meeting basic needs</h3>
-            <p>Food security, housing support, poverty reduction and emergency assistance for people facing hard times.</p>
-            <a class="card__link" href="programs.html#basic-needs">Explore</a>
+        <div>
+          <article class="sticky-list__item reveal">
+            <h3>Basic needs</h3>
+            <p>Practical help for people facing hard times, from the next meal to a safe place to live.</p>
+            <ul class="chips"><li>Food security</li><li>Housing support</li><li>Poverty reduction</li><li>Emergency assistance</li></ul>
           </article>
-          <article class="card reveal">
-            <div class="card__icon" aria-hidden="true">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 8l10-5 10 5-10 5z"/><path d="M6 10v5c3 2 9 2 12 0v-5"/></svg>
-            </div>
-            <h3>Learning &amp; opportunity</h3>
-            <p>Education, employment and skills development, and digital literacy that open new doors.</p>
-            <a class="card__link" href="programs.html#learning">Explore</a>
+          <article class="sticky-list__item reveal">
+            <h3>Learning &amp; work</h3>
+            <p>Education, training and digital skills that open new doors.</p>
+            <ul class="chips"><li>Education</li><li>Employment</li><li>Skills development</li><li>Digital literacy</li></ul>
           </article>
-          <article class="card reveal">
-            <div class="card__icon" aria-hidden="true">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.7l-1-1.1a5.5 5.5 0 0 0-7.8 7.8l1 1.1L12 21l7.8-7.5 1-1.1a5.5 5.5 0 0 0 0-7.8z"/></svg>
-            </div>
-            <h3>Health &amp; well-being</h3>
-            <p>Health and wellness programs, family support, and services that help seniors live well.</p>
-            <a class="card__link" href="programs.html#wellbeing">Explore</a>
+          <article class="sticky-list__item reveal">
+            <h3>Well-being</h3>
+            <p>Programs for body, mind and family, delivered with healthcare and community partners.</p>
+            <ul class="chips"><li>Health &amp; wellness</li><li>Family support</li><li>Seniors' services</li></ul>
           </article>
-          <article class="card reveal">
-            <div class="card__icon" aria-hidden="true">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"/></svg>
-            </div>
-            <h3>Newcomer settlement</h3>
-            <p>Practical, welcoming support for newcomers building a life in a new community.</p>
-            <a class="card__link" href="programs.html#newcomers">Explore</a>
+          <article class="sticky-list__item reveal">
+            <h3>Newcomers</h3>
+            <p>A real welcome and practical settlement help for people building a new life here.</p>
+            <ul class="chips"><li>Settlement</li><li>Orientation</li><li>Connection</li></ul>
           </article>
-          <article class="card reveal">
-            <div class="card__icon" aria-hidden="true">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="7" r="3"/><circle cx="17" cy="9" r="2.5"/><path d="M3 20c0-3.3 2.7-6 6-6s6 2.7 6 6M14.5 20c0-2.5 1.2-4.5 3-5 1.8.5 3.5 2.5 3.5 5"/></svg>
-            </div>
-            <h3>Youth, women &amp; families</h3>
-            <p>Youth development, women's initiatives and family programs that build confidence and connection.</p>
-            <a class="card__link" href="programs.html#people">Explore</a>
+          <article class="sticky-list__item reveal">
+            <h3>People &amp; families</h3>
+            <p>Programs that build confidence and connection at every age.</p>
+            <ul class="chips"><li>Youth development</li><li>Women's initiatives</li><li>Children</li><li>Seniors</li></ul>
           </article>
-          <article class="card reveal">
-            <div class="card__icon" aria-hidden="true">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22V12M12 12C12 7 8 4 3 4c0 5 4 8 9 8zM12 14c0-4 3-7 8-7 0 4-3 7-8 7z"/></svg>
-            </div>
-            <h3>Thriving communities</h3>
-            <p>Arts, culture, recreation, environmental sustainability, volunteerism and social inclusion.</p>
-            <a class="card__link" href="programs.html#community">Explore</a>
+          <article class="sticky-list__item reveal">
+            <h3>Community</h3>
+            <p>The shared life of a neighbourhood: culture, play, care for the planet and each other.</p>
+            <ul class="chips"><li>Arts &amp; culture</li><li>Recreation</li><li>Sustainability</li><li>Volunteerism</li><li>Social inclusion</li></ul>
           </article>
         </div>
       </div>
     </section>
 
-    <!-- At a glance -->
+    <!-- Moon side: how we help -->
     <section class="section section--night section--stars" aria-labelledby="glance-title">
       <div class="container split">
         <div class="reveal">
           <p class="eyebrow">How we help</p>
-          <h2 id="glance-title">Immediate needs. Long-term change.</h2>
-          <p class="lead">We offer programs, services, workshops, outreach, advocacy, financial and material assistance, community events and collaborative initiatives — designed to meet people where they are today and help them build a more hopeful tomorrow.</p>
+          <h2 id="glance-title">Immediate needs. <em>Long-term</em> change.</h2>
+          <p class="lead">We offer programs, workshops, outreach, advocacy, financial and material assistance, community events and partnerships. They help people get through today and build a better tomorrow.</p>
         </div>
         <div class="stats reveal">
           <div class="stat">
@@ -194,8 +244,8 @@
             <span class="stat__label">areas of community need</span>
           </div>
           <div class="stat">
-            <span class="stat__num">All ages</span>
-            <span class="stat__label">children to seniors</span>
+            <span class="stat__num"><em>All</em> ages</span>
+            <span class="stat__label">from children to seniors</span>
           </div>
           <div class="stat">
             <span class="stat__num">8</span>
@@ -203,66 +253,69 @@
           </div>
           <div class="stat">
             <span class="stat__num">1</span>
-            <span class="stat__label">shared belief: everyone deserves a path forward</span>
+            <span class="stat__label">belief: everyone deserves a path forward</span>
           </div>
         </div>
       </div>
     </section>
 
-    <!-- Approach -->
+    <!-- Approach: dusk to day -->
     <section class="section" aria-labelledby="approach-title">
       <div class="container">
         <div class="section-head reveal">
           <p class="eyebrow">Our approach</p>
-          <h2 id="approach-title">From darkness into light, together</h2>
+          <h2 id="approach-title">From <em>dusk</em> to <em>daylight</em>, together</h2>
         </div>
         <ol class="steps">
           <li class="reveal">
+            <svg class="step__phase" viewBox="0 0 34 34" aria-hidden="true"><path d="M2 22h30" stroke="#161616" stroke-width="1.5"/><path d="M9 22a8 8 0 0 1 16 0z" fill="#F0BB50"/></svg>
             <h3>Listen</h3>
-            <p>We start with the people and communities we serve, and learn what they need right now.</p>
+            <p>At dusk, we start with people and learn what they need right now.</p>
           </li>
           <li class="reveal">
+            <svg class="step__phase" viewBox="0 0 34 34" aria-hidden="true"><path d="M24 22A10 10 0 1 1 14 8a8 8 0 0 0 10 14z" fill="#6B6862"/></svg>
             <h3>Respond</h3>
-            <p>We act quickly on immediate needs with practical assistance, resources and care.</p>
+            <p>Through the night, we act fast with practical help, resources and care.</p>
           </li>
           <li class="reveal">
+            <svg class="step__phase" viewBox="0 0 34 34" aria-hidden="true"><path d="M2 24h30" stroke="#161616" stroke-width="1.5"/><path d="M8 24a9 9 0 0 1 18 0z" fill="#F0BB50"/><path d="M17 6v4M7 11l2.5 2.5M27 11l-2.5 2.5" stroke="#F0BB50" stroke-width="2" stroke-linecap="round"/></svg>
             <h3>Build</h3>
-            <p>We create programs and partnerships that address long-term challenges.</p>
+            <p>At dawn, we create programs and partnerships for the long term.</p>
           </li>
           <li class="reveal">
+            <svg class="step__phase" viewBox="0 0 34 34" aria-hidden="true"><circle cx="17" cy="17" r="7" fill="#F0BB50"/><path d="M17 2v4M17 28v4M2 17h4M28 17h4M6.4 6.4l2.8 2.8M24.8 24.8l2.8 2.8M6.4 27.6l2.8-2.8M24.8 9.2l2.8-2.8" stroke="#F0BB50" stroke-width="2" stroke-linecap="round"/></svg>
             <h3>Evolve</h3>
-            <p>As needs change, so do we — staying flexible, inclusive and accountable.</p>
+            <p>In full daylight, we keep adapting as needs change, staying open and accountable.</p>
           </li>
         </ol>
       </div>
     </section>
 
-    <!-- Partners teaser -->
-    <section class="section section--cream" aria-labelledby="partners-title">
+    <!-- Moon side: partnership -->
+    <section class="section section--night" aria-labelledby="partners-title">
       <div class="container split">
         <div class="reveal">
           <p class="eyebrow">Stronger together</p>
-          <h2 id="partners-title">Partnership is how we light the way</h2>
-          <p>We work alongside nonprofits, charities, governments, schools, businesses, healthcare providers, community groups and volunteers to respond to emerging needs and create meaningful social impact.</p>
-          <a class="btn btn--ghost" href="partners.html">Partner with us</a>
+          <h2 id="partners-title">Partnership is how we <em>light the way</em></h2>
+          <p class="lead">We work alongside nonprofits, charities, governments, schools, businesses, healthcare providers, community groups and volunteers to meet new needs and make a real difference.</p>
+          <a class="btn" href="partners.html">Partner with us</a>
         </div>
         <blockquote class="quote reveal">
-          “Life contains both periods of darkness and light — and support, community and opportunity can help people move from one into the other.”
-          <footer>— The Soluna belief</footer>
+          Life contains both periods of darkness and light, and support, community and opportunity can help people move from one into the other.
+          <footer>The Soluna belief</footer>
         </blockquote>
       </div>
     </section>
 
-    <!-- CTA -->
-    <section class="section section--night section--stars" aria-labelledby="cta-title">
+    <!-- Sun side: call to action -->
+    <section class="section" aria-labelledby="cta-title">
       <div class="container">
         <div class="cta-band reveal">
-          <h2 id="cta-title">Be someone's sunrise</h2>
-          <p class="script">Light travels further together.</p>
-          <p>Whether you give, volunteer or partner with us, you help a neighbour find their way through a difficult season.</p>
+          <h2 id="cta-title">Be someone's <em>sunrise</em></h2>
+          <p class="lead">Whether you give, volunteer or partner with us, you help a neighbour through a difficult season.</p>
           <div class="btn-row">
-            <a class="btn btn--primary" href="get-involved.html#donate">Donate</a>
-            <a class="btn btn--ghost" href="get-involved.html#volunteer">Volunteer</a>
+            <a class="btn btn--primary btn--lg" href="get-involved.html#donate">Donate</a>
+            <a class="btn btn--lg" href="get-involved.html#volunteer">Volunteer</a>
           </div>
         </div>
       </div>
@@ -271,13 +324,14 @@
 
   <footer class="site-footer">
     <div class="container">
+      <p class="footer-tagline">Lighting the path<br><em>to possibility.</em></p>
       <div class="footer-grid">
         <div class="footer-brand">
           <a class="brand" href="index.html">
-            <img src="assets/img/soluna-mark.svg" alt="" width="46" height="46">
-            <span class="brand__name">SOLUNA<small>FOUNDATION</small></span>
+            <img src="assets/img/soluna-mark.svg" alt="" width="44" height="44">
+            <span class="brand__name">Soluna<small>FOUNDATION</small></span>
           </a>
-          <p>Lighting the path to possibility. A community-focused nonprofit supporting people through every stage and circumstance of life.</p>
+          <p>A community-focused nonprofit supporting people through every stage and circumstance of life.</p>
         </div>
         <div>
           <h2>Explore</h2>
@@ -299,11 +353,11 @@
         </div>
         <div>
           <h2>Stay in touch</h2>
-          <p>News, events and ways to help — a few times a year.</p>
+          <p>News, events and ways to help, a few times a year.</p>
           <form class="newsletter" data-validate data-success="You're subscribed. Thank you!" novalidate>
             <label class="visually-hidden" for="nl-email">Email address</label>
             <input id="nl-email" type="email" name="email" placeholder="Your email" required data-label="Email">
-            <button class="btn btn--primary" type="submit">Join</button>
+            <button class="btn" type="submit">Join →</button>
             <p class="form-status form-status--success" role="status" tabindex="-1" hidden></p>
           </form>
         </div>

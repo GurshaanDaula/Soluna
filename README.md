@@ -19,7 +19,7 @@ A static, multi-page website for the Soluna Foundation, written in plain HTML, C
 DESIGN.md               design system: colours, type, spacing, components (read first)
 css/styles.css          design tokens (match DESIGN.md) and all styles
 js/main.js              nav, scroll reveal, program filter, donation picker, form validation
-assets/img/             original logo (PNG) and an SVG mark used for the header and favicon
+assets/img/             original logo (PNG), the SVG sun mark (header, favicon) and moon mark
 ```
 
 ## Run locally

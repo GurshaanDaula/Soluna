@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200" role="img" aria-label="Crescent moon">
+  <defs>
+    <radialGradient id="m" cx="40%" cy="35%" r="70%">
+      <stop offset="0" stop-color="#FFFFFF"/>
+      <stop offset="0.6" stop-color="#E4E6EA"/>
+      <stop offset="1" stop-color="#AEB3BB"/>
+    </radialGradient>
+    <mask id="cut">
+      <rect width="200" height="200" fill="#fff"/>
+      <circle cx="128" cy="78" r="62" fill="#000"/>
+    </mask>
+  </defs>
+  <circle cx="100" cy="100" r="66" fill="url(#m)" mask="url(#cut)"/>
+  <g fill="#E6E8EC">
+    <path d="M160 128 l3 8 8 3 -8 3 -3 8 -3 -8 -8 -3 8 -3z"/>
+    <circle cx="150" cy="40" r="2.5"/>
+    <circle cx="34" cy="36" r="2"/>
+  </g>
+</svg>

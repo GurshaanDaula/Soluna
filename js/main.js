@@ -41,13 +41,106 @@
     });
   }
 
-  /* ---------- Header shadow on scroll ---------- */
+  /* ---------- Header: border on scroll, dark over moon sections ---------- */
+  function isMoonSide(el) {
+    if (!el) return false;
+    if (el.matches(".section--night, .site-footer")) return true;
+    return el.matches(".hero") && el.dataset.phase === "night";
+  }
+
   function initHeader() {
     const header = document.querySelector(".site-header");
     if (!header) return;
-    const update = () => header.classList.toggle("is-scrolled", window.scrollY > 8);
+
+    let ticking = false;
+    const update = () => {
+      ticking = false;
+      header.classList.toggle("is-scrolled", window.scrollY > 8);
+      // Look at what sits just below the header bar.
+      const probeY = header.offsetHeight + 1;
+      const below = document
+        .elementsFromPoint(window.innerWidth / 2, probeY)
+        .find((el) => !header.contains(el));
+      const section = below && below.closest("section, footer");
+      header.classList.toggle("is-night", isMoonSide(section));
+    };
+    const schedule = () => {
+      if (!ticking) {
+        ticking = true;
+        requestAnimationFrame(update);
+      }
+    };
+
     update();
-    window.addEventListener("scroll", update, { passive: true });
+    window.addEventListener("scroll", schedule, { passive: true });
+    window.addEventListener("resize", schedule);
+    document.addEventListener("soluna:phase", schedule);
+  }
+
+  /* ---------- Home hero: sun ↔ moon ---------- */
+  function initPhase() {
+    const hero = document.querySelector(".hero[data-phase]");
+    if (!hero) return;
+    const toggle = hero.querySelector("[data-phase-toggle]");
+    const themeColor = document.querySelector('meta[name="theme-color"]');
+
+    const setPhase = (phase) => {
+      if (hero.dataset.phase === phase) return;
+      hero.dataset.phase = phase;
+      if (toggle) toggle.setAttribute("aria-pressed", String(phase === "night"));
+      if (themeColor) themeColor.content = phase === "night" ? "#111418" : "#FAF9F6";
+      document.dispatchEvent(new CustomEvent("soluna:phase", { detail: phase }));
+    };
+
+    // Scrolling through the (pinned) hero flips the phase once it passes ~30%.
+    // Only a change in the scroll-derived phase overrides a manual toggle.
+    let lastAuto = "day";
+    const onScroll = () => {
+      const rect = hero.getBoundingClientRect();
+      const travel = Math.max(1, hero.offsetHeight - window.innerHeight);
+      const progress = Math.min(1, Math.max(0, -rect.top / travel));
+      const auto = progress > 0.3 ? "night" : "day";
+      if (auto !== lastAuto) {
+        lastAuto = auto;
+        setPhase(auto);
+      }
+    };
+
+    if (toggle) {
+      toggle.addEventListener("click", () => {
+        setPhase(hero.dataset.phase === "night" ? "day" : "night");
+      });
+    }
+
+    window.addEventListener("scroll", onScroll, { passive: true });
+    onScroll();
+  }
+
+  /* ---------- Rotating word in the hero headline ---------- */
+  function initRotator() {
+    const rotator = document.querySelector("[data-rotator]");
+    if (!rotator) return;
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+
+    const words = [...rotator.querySelectorAll(".rotator__word")];
+    // Screen readers hear one stable sentence, not a changing word.
+    rotator.setAttribute("aria-hidden", "true");
+    const sr = document.createElement("span");
+    sr.className = "visually-hidden";
+    sr.textContent = words[0].textContent;
+    rotator.after(sr);
+
+    let i = 0;
+    setInterval(() => {
+      if (document.hidden) return;
+      const current = words[i];
+      i = (i + 1) % words.length;
+      current.classList.remove("is-active");
+      current.classList.add("is-leaving");
+      words[i].classList.remove("is-leaving");
+      words[i].classList.add("is-active");
+      setTimeout(() => current.classList.remove("is-leaving"), 650);
+    }, 2600);
   }
 
   /* ---------- Reveal on scroll ---------- */
@@ -239,6 +332,8 @@
   document.addEventListener("DOMContentLoaded", () => {
     initNav();
     initHeader();
+    initPhase();
+    initRotator();
     initReveal();
     initYear();
     initProgramFilter();
