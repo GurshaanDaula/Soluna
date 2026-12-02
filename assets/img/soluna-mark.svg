@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200" role="img" aria-label="Soluna Foundation mark">
+  <g fill="#F0BB50">
+    <!-- 16 rays around the centre -->
+    <g id="ray"><path d="M100 4 L106 40 L94 40 Z"/></g>
+    <use href="#ray" transform="rotate(22.5 100 100)"/>
+    <use href="#ray" transform="rotate(45 100 100)"/>
+    <use href="#ray" transform="rotate(67.5 100 100)"/>
+    <use href="#ray" transform="rotate(90 100 100)"/>
+    <use href="#ray" transform="rotate(112.5 100 100)"/>
+    <use href="#ray" transform="rotate(135 100 100)"/>
+    <use href="#ray" transform="rotate(157.5 100 100)"/>
+    <use href="#ray" transform="rotate(180 100 100)"/>
+    <use href="#ray" transform="rotate(202.5 100 100)"/>
+    <use href="#ray" transform="rotate(225 100 100)"/>
+    <use href="#ray" transform="rotate(247.5 100 100)"/>
+    <use href="#ray" transform="rotate(270 100 100)"/>
+    <use href="#ray" transform="rotate(292.5 100 100)"/>
+    <use href="#ray" transform="rotate(315 100 100)"/>
+    <use href="#ray" transform="rotate(337.5 100 100)"/>
+  </g>
+  <!-- outer moon ring, open at the top -->
+  <path d="M93 50 A51 51 0 1 0 107 50" fill="none" stroke="#6B6862" stroke-width="9" stroke-linecap="round"/>
+  <!-- inner sun crescent, open at the bottom -->
+  <path d="M95 128 A30 30 0 1 1 105 128" fill="none" stroke="#F0BB50" stroke-width="11" stroke-linecap="round"/>
+</svg>

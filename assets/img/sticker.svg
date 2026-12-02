@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200" role="img" aria-label="Lighting the path to possibility">
+  <defs>
+    <path id="ring" d="M100 100 m-74 0 a74 74 0 1 1 148 0 a74 74 0 1 1 -148 0"/>
+    <g id="ray"><path d="M100 52 L103 66 L97 66 Z"/></g>
+  </defs>
+  <circle cx="100" cy="100" r="96" fill="#FFD35C" stroke="#2E2416" stroke-width="4"/>
+  <circle cx="100" cy="100" r="56" fill="none" stroke="#2E2416" stroke-width="2" stroke-dasharray="3 5"/>
+  <text font-family="'Courier New', monospace" font-weight="700" font-size="14" letter-spacing="1" fill="#2E2416">
+    <textPath href="#ring" textLength="462" lengthAdjust="spacingAndGlyphs">LIGHTING THE PATH TO POSSIBILITY • SOLUNA •</textPath>
+  </text>
+  <!-- centre: sun + moon mark -->
+  <g fill="#2E2416">
+    <use href="#ray"/>
+    <use href="#ray" transform="rotate(45 100 100)"/>
+    <use href="#ray" transform="rotate(90 100 100)"/>
+    <use href="#ray" transform="rotate(135 100 100)"/>
+    <use href="#ray" transform="rotate(180 100 100)"/>
+    <use href="#ray" transform="rotate(225 100 100)"/>
+    <use href="#ray" transform="rotate(270 100 100)"/>
+    <use href="#ray" transform="rotate(315 100 100)"/>
+  </g>
+  <path d="M96 72 A28 28 0 1 0 104 72" fill="none" stroke="#2E2416" stroke-width="5" stroke-linecap="round"/>
+  <path d="M97 114 A15 15 0 1 1 103 114" fill="none" stroke="#F0BB50" stroke-width="6" stroke-linecap="round"/>
+</svg>
